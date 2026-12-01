@@ -1,0 +1,38 @@
+# Runs on every push and pull request: the fast, free, deterministic tests.
+# The LLM eval gate (python -m eval.gate) is NOT run here: it needs the company LLM API,
+# the local Ollama embeddings and the indexed Postgres, which GitHub's runners don't have.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    # config.py fails fast if a variable is missing. Unit tests never call these services,
+    # so placeholder values are enough. NEVER put real keys here: use GitHub Secrets.
+    env:
+      OLLAMA_BASE_URL: http://localhost:11434
+      OLLAMA_API_KEY: ci-placeholder
+      OLLAMA_CLOUD_MODEL: ci-placeholder
+      PGVECTOR_CONNECTION_STRING: postgresql+psycopg://ci:ci@localhost:5432/ci
+      EMBED_MODEL: nomic-embed-text-v2-moe:latest
+      EMBED_BASE_URL: http://localhost:11434
+      LANGSMITH_TRACING: "false"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Unit tests (no LLM, no database, no PDFs)
+        run: pytest -q -m "not slow and not integration"

@@ -1,0 +1,12 @@
+RAG_DOCS/
+.vscode/
+
+# Python build artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated files that contain copyrighted book text (contexts / answers): local only
+eval/results/
+eval/audit/originals.json
+eval/audit/mutants.json

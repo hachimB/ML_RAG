@@ -1,0 +1,9 @@
+{
+  "book_coverage": 0.941,
+  "citation_hit": 0.971,
+  "correct": 0.943,
+  "grounded": 1.0,
+  "refusal_ok": 0.975,
+  "required_books_cited": 1.0,
+  "retrieval_hit": 1.0
+}

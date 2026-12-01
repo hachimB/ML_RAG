@@ -1,0 +1,72 @@
+[
+  {
+    "id": "f-06",
+    "kind": "wrong_number",
+    "original_text": "14 times fewer training steps",
+    "mutation": "40 times fewer training steps",
+    "mutation_key": "40 times fewer training steps"
+  },
+  {
+    "id": "f-09",
+    "kind": "swapped_concept",
+    "original_text": "computing the mean of the instances",
+    "mutation": "computing the median of the instances",
+    "mutation_key": "median of the instances"
+  },
+  {
+    "id": "f-11",
+    "kind": "wrong_number",
+    "original_text": "rewards 13 steps into the future",
+    "mutation": "rewards 30 steps into the future",
+    "mutation_key": "30 steps into the future"
+  },
+  {
+    "id": "c-01",
+    "kind": "swapped_concept",
+    "original_text": "more robust to bad initializations",
+    "mutation": "more robust to overfitting",
+    "mutation_key": "robust to overfitting"
+  },
+  {
+    "id": "c-05",
+    "kind": "invented_detail",
+    "original_text": "A GAN consists of two neural networks",
+    "mutation": "A GAN, introduced by Yann LeCun in 2012, consists of two neural networks",
+    "mutation_key": "introduced by Yann LeCun in 2012"
+  },
+  {
+    "id": "m-02",
+    "kind": "swapped_concept",
+    "original_text": "**$p(y)$**: The evidence",
+    "mutation": "**$p(y)$**: The prior",
+    "mutation_key": "p(y) the prior"
+  },
+  {
+    "id": "k-01",
+    "kind": "wrong_code",
+    "original_text": "Dense(10, activation=\"softmax\")",
+    "mutation": "Dense(10, activation=\"sigmoid\")",
+    "mutation_key": "activation=\"sigmoid\""
+  },
+  {
+    "id": "k-04",
+    "kind": "wrong_detail",
+    "original_text": "`.pt` or `.pth`",
+    "mutation": "`.pkl` or `.h5`",
+    "mutation_key": ".pkl or .h5"
+  },
+  {
+    "id": "h-04",
+    "kind": "wrong_number",
+    "original_text": "desirable weight of $w = 1$",
+    "mutation": "desirable weight of $w = 0.5$",
+    "mutation_key": "w = 0.5"
+  },
+  {
+    "id": "h-06",
+    "kind": "wrong_number",
+    "original_text": "Closer to 40–50%",
+    "mutation": "Closer to 60–70%",
+    "mutation_key": "60–70%"
+  }
+]

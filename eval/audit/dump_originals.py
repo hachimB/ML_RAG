@@ -12,7 +12,7 @@ AUDIT_DIR = Path(__file__).resolve().parent
 EVAL_DIR = AUDIT_DIR.parent
 sys.path.insert(0, str(EVAL_DIR.parent / "src"))
 
-from src.rag import answer  # noqa: E402
+from rag import answer  # noqa: E402
 
 # Varied on purpose: factual, cross-book, math, code, multi-part, exact numbers
 AUDIT_IDS = ["f-06", "f-09", "f-11", "c-01", "c-05", "m-02", "k-01", "k-04", "h-04", "h-06"]

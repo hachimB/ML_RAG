@@ -23,7 +23,7 @@ from langchain_ollama import ChatOllama
 from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from src import config  # noqa: E402
+import config  # noqa: E402  (one import style everywhere: src/ is on sys.path, never "from src import ...")
 
 logger = logging.getLogger(__name__)
 

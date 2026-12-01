@@ -15,7 +15,7 @@ AUDIT_DIR = Path(__file__).resolve().parent
 EVAL_DIR = AUDIT_DIR.parent
 sys.path.insert(0, str(EVAL_DIR))
 
-from eval.judge import judge
+from judge import judge  # noqa: E402
 TARGET_CATCH, TARGET_MAX_FALSE_ALARMS = 0.9, 1
 
 

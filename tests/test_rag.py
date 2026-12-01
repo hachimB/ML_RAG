@@ -3,7 +3,34 @@ import pytest
 
 from langchain_core.documents import Document
 
-from rag import EMPTY_QUESTION_MESSAGE, answer, extract_citations, merge_round_robin
+import rag
+from rag import EMPTY_QUESTION_MESSAGE, answer, condense_question, extract_citations, format_history, merge_round_robin
+
+
+def test_condense_without_history_makes_no_llm_call(monkeypatch):
+    def must_not_be_called():
+        raise AssertionError("LLM called without history")
+    monkeypatch.setattr(rag, "get_llm", must_not_be_called)
+    assert condense_question("What is dropout?", []) == "What is dropout?"
+    assert condense_question("What is dropout?", None) == "What is dropout?"
+
+
+def test_condense_failure_falls_back_to_question(monkeypatch, caplog):
+    def broken():
+        raise RuntimeError("API down")
+    monkeypatch.setattr(rag, "get_llm", broken)
+    history = [{"role": "user", "content": "What is dropout?"}, {"role": "assistant", "content": "..."}]
+    assert condense_question("And in PyTorch?", history) == "And in PyTorch?"
+    assert "condense_question failed" in caplog.text          # degraded, but never silently
+
+
+def test_format_history_keeps_last_messages_and_truncates():
+    history = [{"role": "user", "content": f"q{i}"} for i in range(10)]
+    history.append({"role": "assistant", "content": "x" * 2000})
+    lines = format_history(history).splitlines()
+    assert len(lines) == rag.HISTORY_MAX_MESSAGES
+    assert lines[0].startswith("User: q5") and lines[-1].startswith("Assistant: ")
+    assert len(lines[-1]) < rag.HISTORY_MAX_CHARS + 20
 
 
 def d(text):

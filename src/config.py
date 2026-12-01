@@ -3,8 +3,7 @@ import os
 from pathlib import Path
 
 
-load_dotenv()
-
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
 OLLAMA_BASE_URL = os.environ["OLLAMA_BASE_URL"]
 OLLAMA_API_KEY = os.environ["OLLAMA_API_KEY"]

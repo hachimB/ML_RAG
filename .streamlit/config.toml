@@ -1,0 +1,14 @@
+# Native widgets start in dark mode; the in-app switch (sidebar > Appearance) re-themes everything via CSS variables.
+[theme]
+base = "dark"
+primaryColor = "#D7D7D7"
+backgroundColor = "#121212"
+secondaryBackgroundColor = "#1C1C1C"
+textColor = "#EDEDED"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
